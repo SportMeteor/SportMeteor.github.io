@@ -3,21 +3,21 @@ layout: default
 title: 归档
 permalink: /archive/
 ---
+<header class="page-head">
+  <h1 class="page-title">归档</h1>
+  <p class="page-sub">共 {{ site.posts | size }} 篇文章，慢慢写，别停下。</p>
+</header>
 
-<div class="page">
-  <h1>归档 📅</h1>
-  <p>共 {{ site.posts | size }} 篇文章</p>
-
-  {% assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
-  {% for year in posts_by_year %}
-    <h2 class="archive-year">{{ year.name }}</h2>
-    <ul class="archive-list">
-      {% for post in year.items %}
-      <li>
-        <span class="archive-date">{{ post.date | date: '%m-%d' }}</span>
-        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-      </li>
+{% assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+<div class="timeline">
+  {% for y in years %}
+  <section>
+    <h2 class="tl-year-title">{{ y.name }}<small>{{ y.items | size }} 篇</small></h2>
+    <ul class="tl-list">
+      {% for post in y.items %}
+      <li><time>{{ post.date | date: '%m-%d' }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
       {% endfor %}
     </ul>
+  </section>
   {% endfor %}
 </div>
