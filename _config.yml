@@ -1,15 +1,28 @@
-# ===== 基本信息（改成你自己的）=====
-title: 我的博客
-description: 记录学习与生活
-author: 你的名字
+# ============ 站点信息（随便改）============
+title: SportMeteor              # 第一个字会显示在左上角的印章里
+description: 写代码，也写生活。
+author: SportMeteor
+bio: 一个喜欢折腾的人，在这里记录学习、思考与生活。
+avatar: ""                      # 头像，留空显示首字母；上传后填如 /assets/avatar.jpg
+email: ""
+github_username: SportMeteor
 lang: zh-CN
-url: "https://SportMeteor.github.io"
+timezone: Asia/Shanghai
+
+url: "https://sportmeteor.github.io"
 baseurl: ""
 
-# ===== 构建设置（不用改）=====
+# 写作台 / 编辑按钮用（不要改）
+repository: SportMeteor/SportMeteor.github.io
+branch: main
+
+# ============ 构建设置（不用改）============
 markdown: kramdown
+kramdown:
+  input: GFM
 highlighter: rouge
 permalink: /:year/:month/:day/:title/
+future: true
 
 plugins:
   - jekyll-feed
@@ -17,16 +30,15 @@ plugins:
   - jekyll-sitemap
   - jekyll-paginate
 
-paginate: 8
+paginate: 10
 paginate_path: "/page:num/"
 
-# 首页 Hero 区显示的一句话
-hero_slogan: "保持好奇，持续记录。"
-
-# 社交链接（不需要的删掉即可）
-github_username: SportMeteor
-# email: you@example.com
-# rss: rss
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
 
 exclude:
   - README.md
