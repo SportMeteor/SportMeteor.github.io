@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Hello World：我的博客开张啦 🎉"
-date: 2026-12-06 12:00:00 +0800
+date: 2026-12-06 00:00:00 +0800
 categories: [随笔]
 tags: [开始, markdown]
 ---
