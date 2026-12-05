@@ -1,0 +1,23 @@
+---
+layout: default
+title: 归档
+permalink: /archive/
+---
+
+<div class="page">
+  <h1>归档 📅</h1>
+  <p>共 {{ site.posts | size }} 篇文章</p>
+
+  {% assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+  {% for year in posts_by_year %}
+    <h2 class="archive-year">{{ year.name }}</h2>
+    <ul class="archive-list">
+      {% for post in year.items %}
+      <li>
+        <span class="archive-date">{{ post.date | date: '%m-%d' }}</span>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+</div>
