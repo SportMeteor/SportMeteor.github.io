@@ -3,21 +3,23 @@ layout: default
 title: 标签
 permalink: /tags/
 ---
+<header class="page-head">
+  <h1 class="page-title">标签</h1>
+  <p class="page-sub">{{ site.tags | size }} 个标签，按主题浏览文章。</p>
+</header>
 
-<div class="page">
-  <h1>标签 🏷️</h1>
-
-  {% assign all_tags = site.posts | map: 'tags' | join: ',' | split: ',' | uniq | sort %}
-  {% for tag in all_tags %}
-    {% assign tag_posts = site.posts | where_exp: "post", "post.tags contains tag" %}
-    <h2 class="tag-heading"><span class="tag-pill">{{ tag }}</span> <small>{{ tag_posts.size }} 篇</small></h2>
-    <ul class="archive-list">
-      {% for post in tag_posts %}
-      <li>
-        <span class="archive-date">{{ post.date | date: '%Y-%m-%d' }}</span>
-        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-      </li>
-      {% endfor %}
-    </ul>
-  {% endfor %}
+{% assign tags = site.tags | sort %}
+<div class="tag-cloud">
+  {% for t in tags %}<a class="tag" href="#{{ t[0] | replace: ' ', '-' }}">{{ t[0] }}<sup>{{ t[1].size }}</sup></a>{% endfor %}
 </div>
+
+{% for t in tags %}
+<section class="tag-group" id="{{ t[0] | replace: ' ', '-' }}">
+  <h2 class="tag-group-title"># {{ t[0] }}</h2>
+  <ul class="tl-list">
+    {% for post in t[1] %}
+    <li><time>{{ post.date | date: '%Y-%m-%d' }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
