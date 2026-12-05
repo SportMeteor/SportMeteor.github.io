@@ -1,0 +1,32 @@
+# ===== 基本信息（改成你自己的）=====
+title: 我的博客
+description: 记录学习与生活
+author: 你的名字
+lang: zh-CN
+url: "https://你的用户名.github.io"
+baseurl: ""
+
+# ===== 构建设置（不用改）=====
+markdown: kramdown
+highlighter: rouge
+permalink: /:year/:month/:day/:title/
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-paginate
+
+paginate: 8
+paginate_path: "/page:num/"
+
+# 首页 Hero 区显示的一句话
+hero_slogan: "保持好奇，持续记录。"
+
+# 社交链接（不需要的删掉即可）
+github_username: 你的用户名
+# email: you@example.com
+# rss: rss
+
+exclude:
+  - README.md
