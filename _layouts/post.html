@@ -1,0 +1,40 @@
+---
+layout: default
+---
+{% assign words = content | strip_html | strip_newlines | size %}
+{% assign minutes = words | divided_by: 400 | plus: 1 %}
+<div class="progress" id="progress"></div>
+
+<article class="post">
+  <header class="post-head">
+    {% if page.categories.size > 0 %}<div class="post-kicker">{{ page.categories | join: ' / ' }}</div>{% endif %}
+    <h1 class="post-title">{{ page.title }}</h1>
+    <div class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y年%-m月%-d日' }}</time>
+      <span>·</span><span>{{ words }} 字</span>
+      <span>·</span><span>约 {{ minutes }} 分钟读完</span>
+    </div>
+  </header>
+
+  {% if page.image %}<img class="post-cover" src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}">{% endif %}
+
+  <div class="prose" id="prose">
+    {{ content }}
+  </div>
+
+  <footer class="post-foot">
+    <div class="tags">
+      {% for tag in page.tags %}<a class="tag" href="{{ '/tags/' | relative_url }}#{{ tag | replace: ' ', '-' }}">#{{ tag }}</a>{% endfor %}
+    </div>
+    <a class="edit-link" href="https://github.com/{{ site.repository }}/edit/{{ site.branch | default: 'main' }}/{{ page.path }}" target="_blank" rel="noopener">✎ 编辑本文</a>
+  </footer>
+
+  <nav class="post-nav">
+    {% if page.previous %}
+    <a class="post-nav-item" href="{{ page.previous.url | relative_url }}"><span>← 上一篇</span><strong>{{ page.previous.title }}</strong></a>
+    {% endif %}
+    {% if page.next %}
+    <a class="post-nav-item next" href="{{ page.next.url | relative_url }}"><span>下一篇 →</span><strong>{{ page.next.title }}</strong></a>
+    {% endif %}
+  </nav>
+</article>
