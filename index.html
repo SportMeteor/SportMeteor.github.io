@@ -1,0 +1,26 @@
+---
+layout: default
+---
+
+<div class="hero">
+  <h1>{{ site.title }}</h1>
+  <p>{{ site.hero_slogan }}</p>
+</div>
+
+<div class="post-list">
+  {% for post in paginator.posts %}
+    {% include post-card.html post=post %}
+  {% endfor %}
+</div>
+
+{% if paginator.total_pages > 1 %}
+<div class="pagination">
+  {% if paginator.previous_page %}
+    <a href="{{ paginator.previous_page_path | relative_url }}">← 上一页</a>
+  {% endif %}
+  <span>第 {{ paginator.page }} / {{ paginator.total_pages }} 页</span>
+  {% if paginator.next_page %}
+    <a href="{{ paginator.next_page_path | relative_url }}">下一页 →</a>
+  {% endif %}
+</div>
+{% endif %}
