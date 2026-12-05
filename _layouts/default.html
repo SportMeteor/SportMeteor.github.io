@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: 'zh-CN' }}">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% if page.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
-  <meta name="description" content="{{ page.description | default: site.description }}">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5f0">
   {% seo %}
+  {% feed_meta %}
+  {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23c4472d'/><text x='32' y='44' font-size='36' font-weight='700' font-family='serif' text-anchor='middle' fill='white'>{{ site.title | slice: 0 }}</text></svg>">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <script>
     (function () {
@@ -17,11 +19,46 @@
   </script>
 </head>
 <body>
-  {% include header.html %}
-  <main class="container">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <span class="seal">{{ site.title | slice: 0 }}</span>
+        <span class="brand-name">{{ site.title }}</span>
+      </a>
+      {% assign u = page.url %}
+      <nav class="nav">
+        <a href="{{ '/' | relative_url }}"{% if u == '/' or u contains '/page' %} class="active"{% endif %}>首页</a>
+        <a href="{{ '/archive/' | relative_url }}"{% if u == '/archive/' %} class="active"{% endif %}>归档</a>
+        <a href="{{ '/tags/' | relative_url }}"{% if u == '/tags/' %} class="active"{% endif %}>标签</a>
+        <a href="{{ '/search/' | relative_url }}"{% if u == '/search/' %} class="active"{% endif %}>搜索</a>
+        <a href="{{ '/about/' | relative_url }}"{% if u == '/about/' %} class="active"{% endif %}>关于</a>
+      </nav>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换深浅色">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap main">
     {{ content }}
   </main>
-  {% include footer.html %}
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© {{ site.time | date: '%Y' }} {{ site.author }}</span>
+      <span class="footer-links">
+        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+        {% if site.github_username %}<a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+        <a href="{{ '/admin/' | relative_url }}" rel="nofollow">写作台</a>
+      </span>
+    </div>
+  </footer>
+
+  <button class="to-top" id="to-top" type="button" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
   <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
 </body>
 </html>
