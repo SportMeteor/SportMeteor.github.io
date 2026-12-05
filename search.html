@@ -1,0 +1,47 @@
+---
+layout: default
+title: 搜索
+permalink: /search/
+---
+
+<div class="page">
+  <h1>搜索 🔍</h1>
+  <input type="text" id="search-input" placeholder="输入关键词，回车搜索…" autocomplete="off">
+  <p id="search-count"></p>
+  <div id="search-results" class="post-list"></div>
+</div>
+
+<script>
+(function () {
+  var input = document.getElementById('search-input');
+  var results = document.getElementById('search-results');
+  var count = document.getElementById('search-count');
+  var posts = [];
+
+  fetch('{{ "/search.json" | relative_url }}')
+    .then(function (r) { return r.json(); })
+    .then(function (data) { posts = data; });
+
+  function esc(s) {
+    return s.replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function render(q) {
+    q = q.trim().toLowerCase();
+    if (!q) { results.innerHTML = ''; count.textContent = ''; return; }
+    var hits = posts.filter(function (p) {
+      return (p.title + ' ' + p.content).toLowerCase().indexOf(q) !== -1;
+    });
+    count.textContent = '找到 ' + hits.length + ' 篇相关文章';
+    results.innerHTML = hits.map(function (p) {
+      return '<article class="post-card">' +
+        '<div class="post-card-meta"><time>' + p.date + '</time></div>' +
+        '<h2><a href="' + p.url + '">' + esc(p.title) + '</a></h2></article>';
+    }).join('');
+  }
+
+  input.addEventListener('input', function () { render(input.value); });
+})();
+</script>
