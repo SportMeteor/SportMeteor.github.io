@@ -3,23 +3,39 @@ layout: default
 title: 标签
 permalink: /tags/
 ---
-<header class="page-head">
-  <h1 class="page-title">标签</h1>
-  <p class="page-sub">{{ site.tags | size }} 个标签，按主题浏览文章。</p>
-</header>
+<section class="page-shell">
+  <header class="page-hero reveal">
+    <span class="card-kicker">TAXONOMY</span>
+    <h1 class="page-title">主题标签</h1>
+    <p class="page-sub">{{ site.tags | size }} 个标签索引，快速定位你感兴趣的内容。</p>
+  </header>
 
-{% assign tags = site.tags | sort %}
-<div class="tag-cloud">
-  {% for t in tags %}<a class="tag" href="#{{ t[0] | replace: ' ', '-' }}">{{ t[0] }}<sup>{{ t[1].size }}</sup></a>{% endfor %}
-</div>
-
-{% for t in tags %}
-<section class="tag-group" id="{{ t[0] | replace: ' ', '-' }}">
-  <h2 class="tag-group-title"># {{ t[0] }}</h2>
-  <ul class="tl-list">
-    {% for post in t[1] %}
-    <li><time>{{ post.date | date: '%Y-%m-%d' }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+  {% assign tags = site.tags | sort %}
+  <div class="tag-wall reveal">
+    {% for t in tags %}
+    <a class="pill-tag lg" href="#{{ t[0] | replace: ' ', '-' }}">
+      <span>#{{ t[0] }}</span>
+      <em>{{ t[1].size }}</em>
+    </a>
     {% endfor %}
-  </ul>
+  </div>
+
+  <div class="tag-sections">
+    {% for t in tags %}
+    <section class="archive-year reveal" id="{{ t[0] | replace: ' ', '-' }}">
+      <div class="archive-year-head">
+        <h2># {{ t[0] }}</h2>
+        <span class="section-count">{{ t[1].size }} POSTS</span>
+      </div>
+      <div class="archive-list">
+        {% for post in t[1] %}
+        <a class="archive-row spotlight" href="{{ post.url | relative_url }}">
+          <time class="archive-date">{{ post.date | date: '%Y.%m.%d' }}</time>
+          <span class="archive-title">{{ post.title }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+  </div>
 </section>
-{% endfor %}
