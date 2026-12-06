@@ -3,38 +3,83 @@ layout: default
 ---
 {% assign words = content | strip_html | strip_newlines | size %}
 {% assign minutes = words | divided_by: 400 | plus: 1 %}
-<div class="progress" id="progress"></div>
 
-<article class="post">
-  <header class="post-head">
-    {% if page.categories.size > 0 %}<div class="post-kicker">{{ page.categories | join: ' / ' }}</div>{% endif %}
-    <h1 class="post-title">{{ page.title }}</h1>
-    <div class="post-meta">
+<div class="reading-progress" id="progress" aria-hidden="true"></div>
+
+<article class="article-shell">
+  <header class="article-hero reveal">
+    <div class="article-crumb">
+      <a href="{{ '/' | relative_url }}">首页</a>
+      <span>/</span>
+      {% if page.categories.size > 0 %}
+      <span>{{ page.categories | join: ' · ' }}</span>
+      {% else %}
+      <span>文章</span>
+      {% endif %}
+    </div>
+
+    <h1 class="article-title">{{ page.title }}</h1>
+
+    {% if page.description %}
+    <p class="article-lead">{{ page.description }}</p>
+    {% endif %}
+
+    <div class="article-meta-bar">
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y年%-m月%-d日' }}</time>
-      <span>·</span><span>{{ words }} 字</span>
-      <span>·</span><span>约 {{ minutes }} 分钟读完</span>
+      <span class="sep">·</span>
+      <span>{{ words }} 字</span>
+      <span class="sep">·</span>
+      <span>约 {{ minutes }} 分钟阅读</span>
     </div>
   </header>
 
-  {% if page.image %}<img class="post-cover" src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}">{% endif %}
+  {% if page.image %}
+  <figure class="article-cover reveal">
+    <img src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}">
+  </figure>
+  {% endif %}
 
-  <div class="prose" id="prose">
-    {{ content }}
-  </div>
+  <div class="article-grid">
+    <div class="article-body">
+      <div class="prose" id="prose">
+        {{ content }}
+      </div>
 
-  <footer class="post-foot">
-    <div class="tags">
-      {% for tag in page.tags %}<a class="tag" href="{{ '/tags/' | relative_url }}#{{ tag | replace: ' ', '-' }}">#{{ tag }}</a>{% endfor %}
+      <footer class="article-foot">
+        <div class="article-tags">
+          {% for tag in page.tags %}
+          <a class="pill-tag" href="{{ '/tags/' | relative_url }}#{{ tag | replace: ' ', '-' }}">#{{ tag }}</a>
+          {% endfor %}
+        </div>
+        <a class="edit-btn" href="https://github.com/{{ site.repository }}/edit/{{ site.branch | default: 'main' }}/{{ page.path }}" target="_blank" rel="noopener">
+          ✎ 在 GitHub 编辑
+        </a>
+      </footer>
+
+      <nav class="post-pager" aria-label="相邻文章">
+        {% if page.previous %}
+        <a class="post-pager-card spotlight" href="{{ page.previous.url | relative_url }}">
+          <span class="pager-dir">← 上一篇</span>
+          <strong>{{ page.previous.title }}</strong>
+        </a>
+        {% else %}
+        <div></div>
+        {% endif %}
+
+        {% if page.next %}
+        <a class="post-pager-card spotlight is-next" href="{{ page.next.url | relative_url }}">
+          <span class="pager-dir">下一篇 →</span>
+          <strong>{{ page.next.title }}</strong>
+        </a>
+        {% endif %}
+      </nav>
     </div>
-    <a class="edit-link" href="https://github.com/{{ site.repository }}/edit/{{ site.branch | default: 'main' }}/{{ page.path }}" target="_blank" rel="noopener">✎ 编辑本文</a>
-  </footer>
 
-  <nav class="post-nav">
-    {% if page.previous %}
-    <a class="post-nav-item" href="{{ page.previous.url | relative_url }}"><span>← 上一篇</span><strong>{{ page.previous.title }}</strong></a>
-    {% endif %}
-    {% if page.next %}
-    <a class="post-nav-item next" href="{{ page.next.url | relative_url }}"><span>下一篇 →</span><strong>{{ page.next.title }}</strong></a>
-    {% endif %}
-  </nav>
+    <aside class="article-toc-aside" id="toc-aside" hidden>
+      <div class="toc-sticky">
+        <div class="toc-title">目录导航</div>
+        <nav class="toc-nav" id="toc-nav" aria-label="文章目录"></nav>
+      </div>
+    </aside>
+  </div>
 </article>
