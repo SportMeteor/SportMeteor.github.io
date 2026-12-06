@@ -28,4 +28,4 @@ permalink: /about/
     <li>减肥成功，完成「女装」的愿望</li>
   </ul>
 
-  <p><strong>毕。</strong></p>
+  <h3><strong>毕。</strong></h3>
