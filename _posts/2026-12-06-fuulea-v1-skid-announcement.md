@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: post
 title: "Fuulea-Skid内测申请说明｜V1-Skid日志"
 date: 2026-12-06 20:45:00 +0800
 categories: [公告]
