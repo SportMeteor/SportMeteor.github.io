@@ -3,10 +3,19 @@ layout: default
 title: 搜索
 permalink: /search/
 ---
-<header class="page-head">
-  <h1 class="page-title">搜索</h1>
-</header>
+<section class="page-shell">
+  <header class="page-hero reveal">
+    <span class="card-kicker">SEARCH</span>
+    <h1 class="page-title">站内搜索</h1>
+    <p class="page-sub">支持标题与正文即时检索，在任意页面也可按 ⌘K / Ctrl+K 唤起全局命令台。</p>
+  </header>
 
-<div class="search-box">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-  <input id="q"
+  <div class="search-panel reveal">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="page-search-input" type="search" placeholder="输入关键词搜索文章…" autocomplete="off" autofocus>
+    </div>
+    <div class="search-status" id="page-search-status">输入关键词开始检索</div>
+    <div class="archive-list" id="page-search-results"></div>
+  </div>
+</section>
