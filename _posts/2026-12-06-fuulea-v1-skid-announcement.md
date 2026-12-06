@@ -25,7 +25,7 @@ tags: [FUULEA, 辅立码课]
 
 1. 门槛费：防止小脑残和不应该加入人士进入内测。只支持微信，付款时务必注明tg账号，然后等待瓦达西联系你（不备注就当你给我donate了，欢迎donate❤️）
    费用：15￥   无谈价
-   ![moneycomemoneycome](/assest/images/money.png)
+   ![moneycomemoneycome](/assets/images/money.png)
 2. 人工审核：第一条已提及，等待联系，允许错时交流（我也不是什么时候都能回消息的）。具体内容将在审核时告知
 
 ### V1-Skid内容：
