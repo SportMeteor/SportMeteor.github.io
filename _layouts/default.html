@@ -1,63 +1,145 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: 'zh-CN' }}">
+<html lang="{{ site.lang | default: 'zh-CN' }}" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7f5f0">
+  <meta name="theme-color" content="#07080c">
   {% seo %}
   {% feed_meta %}
   {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23c4472d'/><text x='32' y='44' font-size='36' font-weight='700' font-family='serif' text-anchor='middle' fill='white'>{{ site.title | slice: 0 }}</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%2363b3ff'/><stop offset='100%25' stop-color='%23a78bfa'/></linearGradient></defs><rect width='64' height='64' rx='18' fill='%230b0d14'/><rect x='2' y='2' width='60' height='60' rx='16' fill='none' stroke='url(%23g)' stroke-width='3'/><text x='32' y='43' font-size='32' font-weight='700' font-family='sans-serif' text-anchor='middle' fill='white'>{{ site.title | slice: 0 }}</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <script>
     (function () {
-      var t = localStorage.getItem('theme');
-      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        document.documentElement.setAttribute('data-theme', 'dark');
-      }
+      var saved = localStorage.getItem('meteor-theme');
+      var theme = saved || 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f5f1' : '#07080c');
     })();
+    window.__METEOR__ = {
+      searchUrl: "{{ '/search.json' | relative_url }}",
+      homeUrl: "{{ '/' | relative_url }}",
+      archiveUrl: "{{ '/archive/' | relative_url }}",
+      tagsUrl: "{{ '/tags/' | relative_url }}",
+      aboutUrl: "{{ '/about/' | relative_url }}",
+      adminUrl: "{{ '/admin/' | relative_url }}",
+      rssUrl: "{{ '/feed.xml' | relative_url }}",
+      githubUrl: "{% if site.github_username %}https://github.com/{{ site.github_username }}{% endif %}"
+    };
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="{{ '/' | relative_url }}">
-        <span class="seal">{{ site.title | slice: 0 }}</span>
-        <span class="brand-name">{{ site.title }}</span>
+  <!-- 氛围背景层 -->
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-grid"></div>
+    <div class="ambient-noise"></div>
+  </div>
+
+  <!-- 悬浮玻璃胶囊导航 -->
+  <header class="dock-wrap" id="site-header">
+    <div class="dock">
+      <a class="dock-brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}">
+        <span class="brand-mark">{{ site.title | slice: 0 }}</span>
+        <span class="brand-text">{{ site.title }}</span>
       </a>
+
       {% assign u = page.url %}
-      <nav class="nav">
-        <a href="{{ '/' | relative_url }}"{% if u == '/' or u contains '/page' %} class="active"{% endif %}>首页</a>
-        <a href="{{ '/archive/' | relative_url }}"{% if u == '/archive/' %} class="active"{% endif %}>归档</a>
-        <a href="{{ '/tags/' | relative_url }}"{% if u == '/tags/' %} class="active"{% endif %}>标签</a>
-        <a href="{{ '/search/' | relative_url }}"{% if u == '/search/' %} class="active"{% endif %}>搜索</a>
-        <a href="{{ '/about/' | relative_url }}"{% if u == '/about/' %} class="active"{% endif %}>关于</a>
+      <nav class="dock-nav" aria-label="主导航">
+        <a href="{{ '/' | relative_url }}"{% if u == '/' or u contains '/page' %} class="is-active"{% endif %}>首页</a>
+        <a href="{{ '/archive/' | relative_url }}"{% if u == '/archive/' %} class="is-active"{% endif %}>归档</a>
+        <a href="{{ '/tags/' | relative_url }}"{% if u == '/tags/' %} class="is-active"{% endif %}>标签</a>
+        <a href="{{ '/about/' | relative_url }}"{% if u == '/about/' %} class="is-active"{% endif %}>关于</a>
       </nav>
-      <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换深浅色">
-        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-      </button>
+
+      <div class="dock-actions">
+        <button class="cmd-trigger" id="cmd-open" type="button" aria-label="打开命令搜索">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <span class="cmd-trigger-text">搜索</span>
+          <kbd>⌘K</kbd>
+        </button>
+
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换深浅色主题">
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l1.41-1.41M19.07 4.93l1.41-1.41"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="菜单" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 移动端折叠导航 -->
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="{{ '/' | relative_url }}"{% if u == '/' or u contains '/page' %} class="is-active"{% endif %}>首页</a>
+      <a href="{{ '/archive/' | relative_url }}"{% if u == '/archive/' %} class="is-active"{% endif %}>归档</a>
+      <a href="{{ '/tags/' | relative_url }}"{% if u == '/tags/' %} class="is-active"{% endif %}>标签</a>
+      <a href="{{ '/search/' | relative_url }}"{% if u == '/search/' %} class="is-active"{% endif %}>搜索</a>
+      <a href="{{ '/about/' | relative_url }}"{% if u == '/about/' %} class="is-active"{% endif %}>关于</a>
     </div>
   </header>
 
-  <main class="wrap main">
+  <main class="shell main-stage">
     {{ content }}
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <span>© {{ site.time | date: '%Y' }} {{ site.author }}</span>
-      <span class="footer-links">
-        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-        {% if site.github_username %}<a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
-        <a href="{{ '/admin/' | relative_url }}" rel="nofollow">写作台</a>
-      </span>
+    <div class="shell footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span class="brand-mark sm">{{ site.title | slice: 0 }}</span>
+          <strong>{{ site.title }}</strong>
+        </div>
+        <p class="footer-desc">{{ site.description }}</p>
+      </div>
+      <div class="footer-meta">
+        <div class="footer-links">
+          <a href="{{ '/archive/' | relative_url }}">归档</a>
+          <a href="{{ '/tags/' | relative_url }}">标签</a>
+          <a href="{{ '/search/' | relative_url }}">搜索</a>
+          <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+          {% if site.github_username %}
+          <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">GitHub</a>
+          {% endif %}
+          <a href="{{ '/admin/' | relative_url }}" rel="nofollow">写作台</a>
+        </div>
+        <p class="footer-copy">© {{ site.time | date: '%Y' }} {{ site.author }} · Crafted with precision.</p>
+      </div>
     </div>
   </footer>
 
+  <!-- 返回顶部 -->
   <button class="to-top" id="to-top" type="button" aria-label="回到顶部">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
   </button>
+
+  <!-- 全局 ⌘K 命令面板 -->
+  <div class="cmd-backdrop" id="cmd-backdrop" hidden>
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="全局命令与搜索">
+      <div class="cmd-input-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="cmd-input" type="search" placeholder="搜索文章、标签，或输入指令…" autocomplete="off" spellcheck="false">
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmd-list" id="cmd-list"></div>
+      <div class="cmd-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 打开</span>
+        <span><kbd>ESC</kbd> 关闭</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 图片灯箱 -->
+  <div class="lightbox" id="lightbox" hidden>
+    <img id="lightbox-img" src="" alt="">
+  </div>
 
   <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
 </body>
