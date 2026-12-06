@@ -2,50 +2,173 @@
 layout: default
 ---
 {% if paginator.page == 1 %}
-<section class="intro">
-  <div class="avatar">{% if site.avatar and site.avatar != "" %}<img src="{{ site.avatar | relative_url }}" alt="{{ site.author }}">{% else %}{{ site.author | slice: 0 }}{% endif %}</div>
-  <h1 class="intro-title">{{ site.title }}</h1>
-  <p class="intro-bio">{{ site.bio | default: site.description }}</p>
-  <div class="intro-links">
-    <a class="chip" href="{{ '/about/' | relative_url }}">关于我</a>
-    {% if site.github_username %}<a class="chip" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
-    {% if site.email and site.email != "" %}<a class="chip" href="mailto:{{ site.email }}">Email</a>{% endif %}
-    <a class="chip" href="{{ '/feed.xml' | relative_url }}">RSS 订阅</a>
+<section class="hero reveal">
+  <div class="hero-status">
+    <span class="pulse-dot"></span>
+    <span>DIGITAL GARDEN · EST. {{ site.time | date: '%Y' }}</span>
+  </div>
+
+  <div class="hero-main">
+    <h1 class="hero-title">
+      <span class="hero-title-line">{{ site.title }}</span>
+      <span class="hero-title-sub">{{ site.description }}</span>
+    </h1>
+    <p class="hero-bio">{{ site.bio | default: site.description }}</p>
+
+    <div class="hero-cta">
+      <a class="btn-primary" href="#latest-posts">
+        <span>开始阅读</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+      <a class="btn-ghost" href="{{ '/about/' | relative_url }}">关于我</a>
+      {% if site.github_username %}
+      <a class="btn-ghost" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">GitHub ↗</a>
+      {% endif %}
+      {% if site.email and site.email != "" %}
+      <a class="btn-ghost" href="mailto:{{ site.email }}">Email</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- Bento 信息仪表盘 -->
+<section class="bento-grid reveal" aria-label="站点概览">
+  <!-- 身份名片 -->
+  <div class="bento-card bento-profile spotlight">
+    <div class="bento-head">
+      <div class="avatar-ring">
+        {% if site.avatar and site.avatar != "" %}
+        <img src="{{ site.avatar | relative_url }}" alt="{{ site.author }}">
+        {% else %}
+        <span>{{ site.author | slice: 0 }}</span>
+        {% endif %}
+      </div>
+      <div>
+        <div class="bento-name">{{ site.author }}</div>
+        <div class="bento-handle">@{{ site.github_username | default: site.author }}</div>
+      </div>
+    </div>
+    <p class="bento-quote">代码构建秩序，文字安放思考。持续折腾，保持好奇。</p>
+    <div class="bento-foot-row">
+      <span class="mini-pill">Asia / Shanghai</span>
+      <span class="live-clock" id="live-clock">--:--:--</span>
+    </div>
+  </div>
+
+  <!-- 数据指标 -->
+  <div class="bento-card bento-stats spotlight">
+    <span class="card-kicker">ARCHIVE METRICS</span>
+    <div class="stats-pair">
+      <a class="stat-box" href="{{ '/archive/' | relative_url }}">
+        <strong class="stat-num">{{ site.posts | size }}</strong>
+        <span class="stat-label">已发布文章</span>
+      </a>
+      <a class="stat-box" href="{{ '/tags/' | relative_url }}">
+        <strong class="stat-num">{{ site.tags | size }}</strong>
+        <span class="stat-label">主题标签</span>
+      </a>
+    </div>
+    <div class="bento-foot-row">
+      <a class="inline-link" href="{{ '/feed.xml' | relative_url }}">RSS 订阅源 ↗</a>
+      <a class="inline-link" href="{{ '/admin/' | relative_url }}" rel="nofollow">进入写作台 →</a>
+    </div>
+  </div>
+
+  <!-- 探索标签 -->
+  <div class="bento-card bento-tags spotlight">
+    <div class="bento-top-line">
+      <span class="card-kicker">TOPICS</span>
+      <a class="inline-link" href="{{ '/tags/' | relative_url }}">全部 →</a>
+    </div>
+    <div class="bento-tag-list">
+      {% for t in site.tags limit: 10 %}
+      <a class="pill-tag" href="{{ '/tags/' | relative_url }}#{{ t[0] | replace: ' ', '-' }}">
+        <span>#{{ t[0] }}</span>
+        <em>{{ t[1].size }}</em>
+      </a>
+      {% else %}
+      <span class="muted-note">暂无标签</span>
+      {% endfor %}
+    </div>
   </div>
 </section>
 {% endif %}
 
-<div class="section-label">
-  <span>{% if paginator.page == 1 %}最新文章{% else %}第 {{ paginator.page }} 页{% endif %}</span>
-  <span class="count">共 {{ site.posts | size }} 篇</span>
-</div>
-
-<div class="entries">
-  {% for post in paginator.posts %}
-  <article class="entry">
-    <time class="entry-date" datetime="{{ post.date | date_to_xmlschema }}">
-      <span class="d">{{ post.date | date: '%d' }}</span>
-      <span class="ym">{{ post.date | date: '%Y.%m' }}</span>
-    </time>
-    <div class="entry-body">
-      <h2 class="entry-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-      {% assign ex = post.description | default: post.excerpt | strip_html | strip | truncate: 120 %}
-      {% if ex != "" %}<p class="entry-excerpt">{{ ex }}</p>{% endif %}
-      <div class="entry-meta">
-        {% for c in post.categories limit: 1 %}<span class="cat">{{ c }}</span>{% endfor %}
-        {% for tag in post.tags limit: 3 %}<span>#{{ tag }}</span>{% endfor %}
-      </div>
+<!-- 文章列表区 -->
+<section class="feed-section" id="latest-posts">
+  <div class="section-bar reveal">
+    <div class="section-bar-left">
+      <span class="section-index">01</span>
+      <h2>{% if paginator.page == 1 %}最新文章{% else %}文章归档 · 第 {{ paginator.page }} 页{% endif %}</h2>
     </div>
-  </article>
-  {% else %}
-  <p class="empty">还没有文章，去 <a href="{{ '/admin/' | relative_url }}">写作台</a> 写下第一篇吧。</p>
-  {% endfor %}
-</div>
+    <div class="section-bar-right">
+      <span class="section-count">TOTAL {{ site.posts | size }}</span>
+      <a class="inline-link" href="{{ '/archive/' | relative_url }}">时间轴视图 →</a>
+    </div>
+  </div>
 
-{% if paginator.total_pages > 1 %}
-<nav class="pager">
-  {% if paginator.previous_page %}<a class="btn" href="{{ paginator.previous_page_path | relative_url }}">← 较新</a>{% else %}<span class="btn disabled">←</span>{% endif %}
-  <span>{{ paginator.page }} / {{ paginator.total_pages }}</span>
-  {% if paginator.next_page %}<a class="btn" href="{{ paginator.next_page_path | relative_url }}">较旧 →</a>{% else %}<span class="btn disabled">→</span>{% endif %}
-</nav>
-{% endif %}
+  <div class="post-feed">
+    {% for post in paginator.posts %}
+    {% assign words = post.content | strip_html | strip_newlines | size %}
+    {% assign minutes = words | divided_by: 400 | plus: 1 %}
+    {% assign is_featured = false %}
+    {% if paginator.page == 1 and forloop.first %}{% assign is_featured = true %}{% endif %}
+
+    <article class="post-card spotlight reveal{% if is_featured %} is-featured{% endif %}">
+      <a class="post-card-link" href="{{ post.url | relative_url }}" aria-label="{{ post.title | escape }}"></a>
+
+      <div class="post-card-top">
+        <div class="post-card-badges">
+          {% if is_featured %}<span class="badge-featured">LATEST</span>{% endif %}
+          {% for c in post.categories limit: 1 %}
+          <span class="badge-cat">{{ c }}</span>
+          {% endfor %}
+        </div>
+        <time class="post-card-date" datetime="{{ post.date | date_to_xmlschema }}">
+          {{ post.date | date: '%Y.%m.%d' }}
+        </time>
+      </div>
+
+      <h3 class="post-card-title">{{ post.title }}</h3>
+
+      {% assign ex = post.description | default: post.excerpt | strip_html | strip | truncate: 150 %}
+      {% if ex != "" %}
+      <p class="post-card-excerpt">{{ ex }}</p>
+      {% endif %}
+
+      <div class="post-card-foot">
+        <div class="post-card-tags">
+          {% for tag in post.tags limit: 4 %}
+          <span class="ghost-tag">#{{ tag }}</span>
+          {% endfor %}
+        </div>
+        <div class="post-card-read">
+          <span>{{ minutes }} min read</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </div>
+      </div>
+    </article>
+    {% else %}
+    <div class="empty-card">
+      <p>还没有发布任何文章。</p>
+      <a class="btn-primary" href="{{ '/admin/' | relative_url }}">去写作台写下第一篇 →</a>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% if paginator.total_pages > 1 %}
+  <nav class="pager reveal" aria-label="分页导航">
+    {% if paginator.previous_page %}
+    <a class="btn-ghost" href="{{ paginator.previous_page_path | relative_url }}">← 较新文章</a>
+    {% else %}
+    <span class="btn-ghost is-disabled">← 较新文章</span>
+    {% endif %}
+    <span class="pager-num">{{ paginator.page }} / {{ paginator.total_pages }}</span>
+    {% if paginator.next_page %}
+    <a class="btn-ghost" href="{{ paginator.next_page_path | relative_url }}">较旧文章 →</a>
+    {% else %}
+    <span class="btn-ghost is-disabled">较旧文章 →</span>
+    {% endif %}
+  </nav>
+  {% endif %}
+</section>
